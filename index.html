@@ -6,7 +6,7 @@
 <title>Windil – גאנט פרויקטים</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0d2137;direction:rtl;height:100vh;overflow:hidden}
+body{font-family:"Segoe UI",Tahoma,Arial,"Noto Sans Hebrew",sans-serif;background:#0d2137;direction:rtl;height:100vh;overflow:hidden}
 .app{display:flex;flex-direction:column;height:100vh;background:#fff}
 .hdr{background:linear-gradient(135deg,#0a3a52,#1565a8);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:16px}
 .hdr h1{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap}
@@ -24,13 +24,32 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0d2137;direction
 .li{display:flex;align-items:center;gap:5px;font-size:11px;color:#556}
 .ld{width:13px;height:13px;border-radius:3px}
 .main{display:flex;flex:1;overflow:hidden}
-.lp{width:320px;flex-shrink:0;border-left:2px solid #dde;background:#fafbfc;overflow-y:auto;overflow-x:hidden}
+.lp{width:360px;flex-shrink:0;border-left:2px solid #dde;background:#fafbfc;overflow-y:auto;overflow-x:hidden}
 .lp-hdr{background:#e0e6ed;padding:8px 12px;font-size:11px;font-weight:700;color:#334;border-bottom:1px solid #ccd;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between}
 .lp-row{display:flex;align-items:center;padding:0 8px;border-bottom:1px solid #eef;cursor:pointer;user-select:none}
 .lp-row:hover{background:#e8eef5}
-.lp-row.proj{height:58px;background:#f4f6fa;font-weight:700;font-size:12px;color:#223}
+.lp-row.proj{height:58px;background:#f4f6fa;font-weight:700;font-size:12px;color:#223;overflow:hidden}
 .lp-row.task{height:28px;font-size:11px;color:#445;padding-right:22px;background:#fff;cursor:pointer}
-.lp-note{font-size:10px;color:#778;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px;margin-top:1px}
+.proj-title{display:flex;align-items:baseline;gap:6px;min-width:0;line-height:16px}
+.proj-id{flex:0 0 auto;color:#1565a8;font-weight:800;font-variant-numeric:tabular-nums}
+.proj-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lp-note{font-size:11px;color:#3e5163;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:1px;min-height:14px;line-height:14px}
+.lp-note.is-empty{visibility:hidden}
+.lp-notes{height:152px;min-height:152px;max-height:152px;box-sizing:border-box;padding:6px 8px;display:grid;grid-template-rows:14px minmax(0,1fr) 26px 32px;gap:4px;background:#f4f7fb;border-bottom:1px solid #e1e7ee;overflow:hidden}
+.notes-label{font-size:10px;font-weight:700;color:#4a5b6b;line-height:14px}
+.notes-input{width:100%;height:100%;min-height:0;resize:none;direction:rtl;text-align:right;font-family:inherit;font-size:13px;line-height:1.35;padding:4px 6px;border:1px solid #c5d0dc;border-radius:6px;background:#fff;color:#223}
+.notes-input::placeholder{color:#9aa}
+.notes-actions{display:flex;align-items:center;gap:8px;min-width:0}
+.notes-save{padding:3px 10px;border:1px solid #1565a8;border-radius:6px;background:#1565a8;color:#fff;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
+.notes-save:hover{background:#0f568f}
+.notes-save:disabled{opacity:.6;cursor:default}
+.notes-link{font-size:11px;color:#1565a8;font-weight:700;white-space:nowrap;text-decoration:none;flex-shrink:0}
+.notes-link:hover{text-decoration:underline}
+.notes-msg{font-size:11px;line-height:16px;color:#667;overflow:hidden}
+.notes-msg.ok{color:#1e7a43;font-weight:700}
+.notes-msg.err{color:#c0392b;font-weight:700}
+.notes-msg.wait{color:#8a5a00}
+.g-row.proj-notes{height:152px;min-height:152px;max-height:152px;box-sizing:border-box;background:#f8f9fc;border-bottom:1px solid #eef}
 .task-check{width:14px;height:14px;border:2px solid #8aa;border-radius:3px;flex-shrink:0;margin-left:6px;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;line-height:1;color:#fff}
 .task-check.on{background:#27ae60;border-color:#1e8449}
 .expand-btn{font-size:13px;margin-left:6px;color:#334;transition:transform .2s;flex-shrink:0;width:14px;display:inline-block;opacity:1;visibility:visible;line-height:1}
@@ -71,6 +90,17 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#0d2137;direction
 .tt{font-weight:700;font-size:13px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:6px}
 .tr{display:flex;justify-content:space-between;gap:12px;margin:3px 0;font-size:11px}
 .tl{color:#aac;font-weight:600}
+@media (max-width:800px){
+  .hdr{padding:10px 12px;flex-wrap:wrap;gap:8px}
+  .hdr h1{font-size:16px;white-space:normal}
+  .filters{padding:8px 10px;gap:8px}
+  .fg{flex:1 1 auto}
+  .fg input{width:100%;min-width:0}
+  .legend{margin-right:0}
+  .main{flex-direction:column}
+  .lp{width:100%;flex:1 1 58%;height:auto;min-height:0;border-left:none;border-bottom:2px solid #dde}
+  .ga-wrap{flex:1 1 42%;min-height:0}
+}
 </style>
 </head>
 <body>
@@ -119,8 +149,13 @@ const RAW=[{"id":"435","name":"435","client":"","type":"מסלול ירוק - מ
    Tabs «פרויקטים» and «משימות גאנט» are published as CSV.
    On failure (network, publish delay, parse error) the page falls back to the
    embedded RAW snapshot. localStorage task-check overrides still apply.
+   Projects are shown by numeric מזהה descending (newest first), after load and after filters.
+   Notes post back through NOTES_ENDPOINT (apps-script/README.md). Empty until deployed.
 */
 const SHEET_ID = '1QiDd-toLJBrmb_LSocCzJDHyIijwoGsjXr6HrHpbazk';
+// Paste the Apps Script web app URL (/exec) after Deploy > New deployment > Web app
+// (execute as me, access: Anyone). Leave '' until then. See apps-script/README.md.
+const NOTES_ENDPOINT = '';
 const PUBLISHED_CSV_PROJECTS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQpOOA5abUG_NxJ4hxuWH0NGp7WHDQWnwpEXxE6P6ZutkKq6rlEQOkEmEWs0ttbSY0OEg0B-r-26ANv/pub?gid=1391738919&single=true&output=csv';
 const PUBLISHED_CSV_TASKS = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQpOOA5abUG_NxJ4hxuWH0NGp7WHDQWnwpEXxE6P6ZutkKq6rlEQOkEmEWs0ttbSY0OEg0B-r-26ANv/pub?gid=981951087&single=true&output=csv';
 function sheetCsvUrl(sheetName){
@@ -332,10 +367,13 @@ function pctColor(pct){
   return '#e74c3c';
 }
 
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
 let tipEl;
 function showTip(e,title,rows){
   if(!tipEl)tipEl=document.getElementById('tip');
-  tipEl.innerHTML='<div class="tt">'+title+'</div>'+rows.map(([l,v])=>'<div class="tr"><span class="tl">'+l+'</span><span>'+v+'</span></div>').join('');
+  tipEl.innerHTML='<div class="tt">'+esc(title)+'</div>'+rows.map(([l,v])=>'<div class="tr"><span class="tl">'+esc(l)+'</span><span>'+esc(v)+'</span></div>').join('');
   tipEl.style.display='block';moveTip(e);
 }
 function moveTip(e){if(!tipEl)return;tipEl.style.left=Math.min(e.clientX+15,window.innerWidth-310)+'px';tipEl.style.top=Math.min(e.clientY+15,window.innerHeight-160)+'px';}
@@ -386,11 +424,166 @@ function initFilters(){
   stats.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sSel.appendChild(o);});
   [mSel,sSel,document.getElementById('f-search')].forEach(el=>el.addEventListener('input',render));
 }
+function projectIdNum(id){
+  const s=String(id??'').trim();
+  if(!/^\d+$/.test(s)) return Number.NEGATIVE_INFINITY;
+  return parseInt(s,10);
+}
+function compareProjectsDesc(a,b){
+  const av=projectIdNum(a.id), bv=projectIdNum(b.id);
+  if(av===bv) return 0;
+  return av>bv?-1:1;
+}
+function notesEndpoint(){
+  // Local tests may set window.__WINDIL_NOTES_ENDPOINT before the page script runs.
+  let v='';
+  try{ if(typeof window.__WINDIL_NOTES_ENDPOINT==='string') v=window.__WINDIL_NOTES_ENDPOINT; }catch(e){}
+  if(!String(v).trim()) v=NOTES_ENDPOINT;
+  v=String(v||'').trim();
+  if(!v||/^(PASTE_|REPLACE_|YOUR_|TODO)/i.test(v)) return '';
+  if(!/^https?:\/\//i.test(v)) return '';
+  return v;
+}
+function projectsSheetEditUrl(){
+  const m=String(PUBLISHED_CSV_PROJECTS||'').match(/[?&]gid=(\d+)/);
+  const gid=m?m[1]:'1391738919';
+  return 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+gid;
+}
+const noteDrafts=new Map();
+const NOTE_DISCONNECTED='השמירה עדיין לא מחוברת — ערכו את ההערה בגיליון';
+const NOTE_SAVING='שומר…';
+const NOTE_SAVED='ההערה נשמרה';
+const NOTE_FAILED='השמירה נכשלה. נסו שוב.';
+function setProjectNote(p, note){
+  p.note=note;
+  if(Array.isArray(BASE)){
+    const b=BASE.find(x=>x&&String(x.id)===String(p.id));
+    if(b&&b!==p) b.note=note;
+  }
+}
+function paintNotePreview(row, text){
+  if(!row) return;
+  const el=row.querySelector('.lp-note');
+  if(!el) return;
+  const t=text||'';
+  el.textContent=t;
+  if(t){ el.title=t; el.classList.remove('is-empty'); }
+  else { el.removeAttribute('title'); el.classList.add('is-empty'); }
+}
+function setNoteMsg(el, text, kind){
+  if(!el) return;
+  el.textContent=text||'';
+  el.className='notes-msg'+(kind?' '+kind:'');
+}
+async function saveProjectNote(p, textarea, row, msg, btn){
+  const text=textarea.value;
+  setProjectNote(p, text);
+  if(noteDrafts.get(p.id)===text) noteDrafts.delete(p.id);
+  paintNotePreview(row, text);
+  const endpoint=notesEndpoint();
+  if(!endpoint){
+    setNoteMsg(msg, NOTE_DISCONNECTED, 'wait');
+    return;
+  }
+  if(btn){
+    if(btn.dataset.saving==='1') return;
+    btn.dataset.saving='1';
+    btn.disabled=true;
+  }
+  setNoteMsg(msg, NOTE_SAVING, '');
+  const ctrl=typeof AbortController==='function'?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),20000):null;
+  try{
+    const res=await fetch(endpoint,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({id:String(p.id), note:text}),
+      signal:ctrl?ctrl.signal:undefined
+    });
+    const raw=await res.text();
+    let data=null;
+    try{ data=JSON.parse(raw); }catch(e){ data=null; }
+    if(!res.ok||!data||data.ok!==true) throw new Error((data&&data.error)||('HTTP '+res.status));
+    if(noteDrafts.get(p.id)===text) noteDrafts.delete(p.id);
+    setNoteMsg(msg, NOTE_SAVED, 'ok');
+  }catch(err){
+    console.warn('Windil Gantt: note save failed', err);
+    setNoteMsg(msg, NOTE_FAILED, 'err');
+  }finally{
+    if(timer) clearTimeout(timer);
+    if(btn){ btn.disabled=false; btn.dataset.saving=''; }
+  }
+}
+function appendProjectNotes(p, lpRows, gRows, projRow){
+  const connected=!!notesEndpoint();
+  const box=document.createElement('div');
+  box.className='lp-notes';
+  box.dataset.id=String(p.id);
+  const fieldId='pnote-'+String(p.id).replace(/[^\w-]/g,'_');
+  const label=document.createElement('label');
+  label.className='notes-label';
+  label.htmlFor=fieldId;
+  label.textContent='הערה';
+  const ta=document.createElement('textarea');
+  ta.id=fieldId;
+  ta.className='notes-input';
+  ta.dir='rtl';
+  ta.rows=2;
+  ta.setAttribute('aria-label','הערה לפרויקט '+p.id);
+  ta.placeholder='כתבו הערה לפרויקט…';
+  ta.value=noteDrafts.has(p.id)?noteDrafts.get(p.id):(p.note||'');
+  const actions=document.createElement('div');
+  actions.className='notes-actions';
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='notes-save';
+  btn.textContent='שמירה';
+  const link=document.createElement('a');
+  link.className='notes-link';
+  link.href=projectsSheetEditUrl();
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.textContent='פתיחה בגיליון';
+  actions.appendChild(btn);
+  actions.appendChild(link);
+  const msg=document.createElement('div');
+  msg.className='notes-msg'+(connected?'':' wait');
+  msg.setAttribute('aria-live','polite');
+  msg.textContent=connected?'':NOTE_DISCONNECTED;
+  ta.addEventListener('input',()=>{ noteDrafts.set(p.id, ta.value); });
+  ta.addEventListener('keydown',ev=>{
+    if((ev.ctrlKey||ev.metaKey)&&ev.key==='Enter'){
+      ev.preventDefault();
+      saveProjectNote(p, ta, projRow, msg, btn);
+    }
+  });
+  btn.addEventListener('click',ev=>{
+    ev.preventDefault();
+    ev.stopPropagation();
+    saveProjectNote(p, ta, projRow, msg, btn);
+  });
+  box.addEventListener('click',ev=>ev.stopPropagation());
+  box.appendChild(label);
+  box.appendChild(ta);
+  box.appendChild(actions);
+  box.appendChild(msg);
+  lpRows.appendChild(box);
+  const spacer=document.createElement('div');
+  spacer.className='g-row proj-notes';
+  spacer.style.width=W+'px';
+  spacer.dataset.id=String(p.id);
+  gRows.appendChild(spacer);
+}
 function getFiltered(){
   const mgr=document.getElementById('f-mgr').value;
   const stat=document.getElementById('f-status').value;
   const q=document.getElementById('f-search').value.trim().toLowerCase();
-  return DATA.filter(p=>(!mgr||p.manager===mgr)&&(!stat||p.status===stat)&&(!q||(p.name+' '+p.client).toLowerCase().includes(q)));
+  return DATA.filter(p=>{
+    if(mgr&&p.manager!==mgr) return false;
+    if(stat&&p.status!==stat) return false;
+    if(!q) return true;
+    return (p.name+' '+p.client+' '+p.id).toLowerCase().includes(q);
+  }).sort(compareProjectsDesc);
 }
 function render(){
   const filtered=getFiltered();
@@ -406,25 +599,33 @@ function render(){
 
     const lpr=document.createElement('div');
     lpr.className='lp-row proj';
+    lpr.dataset.id=String(p.id);
+    lpr.dataset.status=p.status||'';
     const note=p.note||'';
     lpr.innerHTML='<span class="expand-btn'+(isOpen?' open':'')+'">▶</span>'+
       '<div style="flex:1;min-width:0;margin-right:4px">'+
-        '<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="'+p.name+'">'+p.name+'</div>'+
-        (note?'<div class="lp-note" title="'+note.replace(/"/g,'&quot;')+'">'+note+'</div>':'')+
+        '<div class="proj-title" title="'+esc(p.id+' · '+p.name)+'">'+
+          '<span class="proj-id">'+esc(p.id)+'</span>'+
+          '<span class="proj-name">'+esc(p.name)+'</span>'+
+        '</div>'+
+        '<div class="lp-note'+(note?'':' is-empty')+'"'+(note?' title="'+esc(note)+'"':'')+'>'+esc(note)+'</div>'+
         '<div class="pct-bar"><div class="pct-fill" style="width:'+pct+'%;background:'+color+'"></div></div>'+
       '</div>'+
       '<span style="font-size:11px;color:'+color+';font-weight:700;margin-right:6px;flex-shrink:0">'+pct+'%</span>';
     lpr.addEventListener('click',()=>{if(expanded.has(p.id))expanded.delete(p.id);else expanded.add(p.id);render();});
-    const tipRows=[
-      ['לקוח',p.client||'—'],['מנהל',p.manager||'—'],['סוג',p.type||'—'],
-      ['סטטוס',p.status||'—']
-    ];
-    if(note)tipRows.push(['הערה',note]);
-    tipRows.push(
-      ['התקדמות',pct+'% ('+doneCnt+'/'+tasks.length+')'],
-      ['תחילה',p.startDate||p.receivedDate||'—'],['סיום',p.endDate||'—']
-    );
-    lpr.addEventListener('mouseenter',e=>showTip(e,p.name,tipRows));
+    lpr.addEventListener('mouseenter',e=>{
+      const n=p.note||'';
+      const rows=[
+        ['לקוח',p.client||'—'],['מנהל',p.manager||'—'],['סוג',p.type||'—'],
+        ['סטטוס',p.status||'—']
+      ];
+      if(n) rows.push(['הערה',n]);
+      rows.push(
+        ['התקדמות',pct+'% ('+doneCnt+'/'+tasks.length+')'],
+        ['תחילה',p.startDate||p.receivedDate||'—'],['סיום',p.endDate||'—']
+      );
+      showTip(e,p.name,rows);
+    });
     lpr.addEventListener('mouseleave',hideTip);
     lpRows.appendChild(lpr);
 
@@ -435,7 +636,11 @@ function render(){
       const bar=document.createElement('div');
       bar.className='bar '+barCls(p.status,p.endDate);
       bar.style.cssText='left:'+(dayOff(sd)*DW)+'px;width:'+Math.max((diff(sd,ed)+1)*DW,8)+'px';
-      bar.addEventListener('mouseenter',e=>showTip(e,p.name,[['תחילה',fd(sd)],['סיום',fd(ed)],['סטטוס',p.status||'—']].concat(note?[['הערה',note]]:[])));
+      bar.addEventListener('mouseenter',e=>{
+        const rows=[['תחילה',fd(sd)],['סיום',fd(ed)],['סטטוס',p.status||'—']];
+        if(p.note) rows.push(['הערה',p.note]);
+        showTip(e,p.name,rows);
+      });
       bar.addEventListener('mouseleave',hideTip);
       gpr.appendChild(bar);
     }else if(sd){
@@ -445,6 +650,7 @@ function render(){
       gpr.appendChild(bar);
     }
     gRows.appendChild(gpr);
+    appendProjectNotes(p, lpRows, gRows, lpr);
 
     if(isOpen){
       if(!tasks.length){
